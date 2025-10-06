@@ -1,0 +1,493 @@
+<!-- 5 -->
+
+<!-- 4 -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sample Reporting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/sample.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <script src="../assets/include.js?v=9" defer></script>
+  
+
+  <style>
+    .bucket-tab { display:inline-flex; align-items:center; gap:.4rem; }
+    .bucket-badge { font-size:12px; }
+
+    
+  </style>
+
+</head>
+<body>
+
+
+<div id="header"></div>
+<!-- Layout -->
+<div class="d-flex" id="contentArea">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar"></aside> 
+
+  <!-- Main Content -->
+  <div class="main-content flex-grow-1 p-4" id="mainContent">
+    <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+      <h5 class="text-uppercase mb-0" style="font-size: 1.2rem;">Sample Reporting</h5>
+      <div>
+        <select id="moduleSelect" class="form-select" style="width: 200px;">
+          <option value="TM">Tumor Markers</option>
+          <option value="EP">Electrophoresis</option>
+        </select>
+      </div>
+      <div>
+        <select id="programNoSelect" class="form-select" style="width: 200px;">
+          <option value="TM202501">TM202501</option>
+          <option value="TM202502">TM202502</option>
+        </select>
+      </div>
+    </div>
+    <div class="bg-white p-3 rounded shadow-sm">
+      <form id="tmForm">
+      <!-- Identifiers -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-3">
+            <label class="form-label">Cycle No.</label>
+            <div class="form-control-plaintext fw-semibold">01</div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Year</label>
+            <div class="form-control-plaintext fw-semibold">2025</div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Program No.</label>
+            <div class="form-control-plaintext fw-semibold">TM202501</div>
+          </div>
+        </div>
+
+        <!-- Markers table -->
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle mb-2" id="tmTable">
+            <thead class="table-light">
+              <tr>
+                <th style="width:10%">Marker</th>
+                <th style="width:20%">Machine Name</th>
+                <th style="width:22%">Method</th>
+                <th style="width:14%">Value</th>
+                <th style="width:12%">Unit</th>
+              </tr>
+            </thead>
+            <tbody><!-- rows injected by JS --></tbody>
+          </table>
+        </div>
+
+        <div class="d-flex gap-2">
+
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+
+
+      <!-- EP panel rendered in-card (not a modal) -->
+      <div id="epPanel" class="d-none">
+        <!-- Bucket tabs -->
+        <ul class="nav nav-pills mb-3" id="epBuckets" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active bucket-tab" data-bucket="spe" type="button" role="tab">
+              SPE <span class="badge bg-secondary bucket-badge ms-1">Serum Protein Electrophoresis</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link bucket-tab" data-bucket="igq" type="button" role="tab">
+              Immunoglobulin Quantification
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link bucket-tab" data-bucket="flc" type="button" role="tab">
+              Free Light Chain (FLC) Quantification
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link bucket-tab" data-bucket="ife" type="button" role="tab">
+              Immunofixation Electrophoresis (IFE)
+            </button>
+          </li>
+        </ul>
+
+        <!-- Bucket bodies -->
+        <div class="bucket-body">
+
+          <!-- SPE -->
+          <section class="bucket-section" data-bucket="spe">
+
+
+            <div class="ep-machine mb-3">
+              <span class="label">Machine name:</span>
+              <strong>Sebia Minicap</strong>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label">Total Protein (g/dL)</label>
+                <input id="ep_totalProtein" class="form-control" type="number" step="0.01" placeholder="e.g., 7.2">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Inference</label>
+                <input id="infer" class="form-control" type="string" step="0.01" placeholder="eg Monoclonal band seen in 'x' region">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Attachment (optional)</label>
+                <input id="ep_attachment" class="form-control" type="file" accept="image/*,application/pdf">
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-6 col-md-2">
+                <label class="form-label">Albumin %</label>
+                <input id="ep_albumin" class="form-control" type="number" step="0.1">
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label">α1 %</label>
+                <input id="ep_a1" class="form-control" type="number" step="0.1">
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label">α2 %</label>
+                <input id="ep_a2" class="form-control" type="number" step="0.1">
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label">β1 %</label>
+                <input id="ep_b1" class="form-control" type="number" step="0.1">
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label">β2 %</label>
+                <input id="ep_b2" class="form-control" type="number" step="0.1">
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label">γ %</label>
+                <input id="ep_g" class="form-control" type="number" step="0.1">
+              </div>
+            </div>
+          </section>
+
+          <!-- Immunoglobulin Quantification -->
+          <section class="bucket-section d-none" data-bucket="igq">
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="form-label">IgG</label>
+                <input id="igq_igg" class="form-control" type="number" step="0.1" placeholder="e.g., 1200">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">IgA</label>
+                <input id="igq_iga" class="form-control" type="number" step="0.1" placeholder="e.g., 250">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">IgM</label>
+                <input id="igq_igm" class="form-control" type="number" step="0.1" placeholder="e.g., 140">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Total Kappa</label>
+                <input id="kappa" class="form-control" type="number" step="0.1" placeholder="e.g., 140">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Total Lambda</label>
+                <input id="kappa" class="form-control" type="number" step="0.1" placeholder="e.g., 140">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Unit</label>
+                <input id="igq_unit" class="form-control" value="mg/dL">
+              </div>
+            </div>
+          </section>
+
+          <!-- Free Light Chain Quantification -->
+          <section class="bucket-section d-none" data-bucket="flc">
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label class="form-label">Kappa FLC</label>
+                <input id="flc_kappa" class="form-control" type="number" step="0.01" placeholder="e.g., 17.5">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Lambda FLC</label>
+                <input id="flc_lambda" class="form-control" type="number" step="0.01" placeholder="e.g., 12.3">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Kappa/Lambda Ratio</label>
+                <input id="flc_ratio" class="form-control" type="number" step="0.01" placeholder="auto / enter">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">B2M</label>
+                <input id="flc_ratio" class="form-control" type="number" step="0.01" placeholder="auto / enter">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Unit</label>
+                <input id="flc_unit" class="form-control" value="mg/L">
+              </div>
+            </div>
+          </section>
+
+          <!-- Immunofixation Electrophoresis -->
+          <section class="bucket-section d-none" data-bucket="ife">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Result</label>
+                <select id="ife_result" class="form-select">
+                  <option value="">— Select —</option>
+                  <option>Negative</option>
+                  <option>Monoclonal band</option>
+                  <option>Polyclonal increase</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Isotype</label>
+                <select id="ife_isotype" class="form-select">
+                  <option value="">—</option><option>IgG</option><option>IgA</option><option>IgM</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Light Chain</label>
+                <select id="ife_light" class="form-select">
+                  <option value="">—</option><option>Kappa</option><option>Lambda</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Comment</label>
+                <textarea id="ife_comment" class="form-control" rows="2" placeholder="Optional note"></textarea>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="mt-3 d-flex gap-2">
+          <button id="epSave" class="btn btn-primary" type="button">Save</button>
+          <button id="epClear" class="btn btn-outline-secondary" type="button">Clear</button>
+        </div>
+      </div>
+
+
+    </div>  
+  </div>
+</div>
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ---------------- Tumor Markers (unchanged behaviour) ----------------
+  const IDENTIFIERS = { cycleNo: "04", year: "2025", programNo: "TM-007" };
+  const DEFAULT_MACHINE = "Beckman DxI 800";
+  const DEFAULT_METHOD  = "Chemiluminescence (CLIA)";
+
+  const TM_MARKERS = [
+    { key: "AFP",   label: "AFP",    unit: "ng/mL"  },
+    { key: "BHCG",  label: "β-hCG",  unit: "mIU/mL" },
+    { key: "CA125", label: "CA 125", unit: "U/mL"   },
+    { key: "CA153", label: "CA 15-3",unit: "U/mL"   },
+    { key: "CA199", label: "CA 19-9",unit: "U/mL"   },
+    { key: "CEA",   label: "CEA",    unit: "ng/mL"  }
+  ];
+
+  (function renderTMRows(){
+    var tbody = document.querySelector('#tmTable tbody');
+    if (!tbody) return;
+    TM_MARKERS.forEach(function(m){
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><strong>'+m.label+'</strong></td>'+
+        '<td class="cell-readonly">'+DEFAULT_MACHINE+'</td>'+
+        '<td class="cell-readonly">'+DEFAULT_METHOD+'</td>'+
+        '<td><input class="form-control form-control-sm" type="number" step="0.01" name="value_'+m.key+'" placeholder="Enter value"></td>'+
+        '<td class="cell-readonly">'+m.unit+'</td>';
+      tbody.appendChild(tr);
+    });
+  })();
+
+  function collectTMPayload() {
+    var fd = new FormData(document.getElementById('tmForm'));
+    var results = TM_MARKERS.map(function(m){
+      var value = fd.get('value_'+m.key);
+      if (value !== null && value !== '') {
+        return {
+          marker: m.label,
+          value: Number(value),
+          unit: m.unit,
+          machine: DEFAULT_MACHINE,
+          method: DEFAULT_METHOD
+        };
+      }
+      return null;
+    }).filter(function(x){ return x; });
+
+    return { identifiers: IDENTIFIERS, common: { machine: DEFAULT_MACHINE, method: DEFAULT_METHOD }, results: results };
+  }
+
+  // ---------------- EP buckets + toggling ----------------
+  document.addEventListener('DOMContentLoaded', function () {
+    var moduleSelect = document.getElementById('moduleSelect');
+    var tmForm       = document.getElementById('tmForm');
+    var epPanel      = document.getElementById('epPanel');
+
+    function handleModuleChange() {
+      var showEP = moduleSelect && moduleSelect.value === 'EP';
+      if (epPanel) epPanel.classList.toggle('d-none', !showEP);
+      if (tmForm)  tmForm.classList.toggle('d-none', showEP);
+    }
+    if (moduleSelect) {
+      moduleSelect.addEventListener('change', handleModuleChange);
+      handleModuleChange();
+    }
+
+    // ---- Bucket tabs
+    var tabs = document.querySelectorAll('#epBuckets .nav-link');
+    var sections = document.querySelectorAll('#epPanel .bucket-section');
+    function showBucket(id) {
+      for (var i=0;i<tabs.length;i++) {
+        var t = tabs[i];
+        t.classList.toggle('active', t.getAttribute('data-bucket') === id);
+      }
+      for (var j=0;j<sections.length;j++) {
+        var s = sections[j];
+        s.classList.toggle('d-none', s.getAttribute('data-bucket') !== id);
+      }
+    }
+    for (var k=0;k<tabs.length;k++) {
+      tabs[k].addEventListener('click', function(){
+        showBucket(this.getAttribute('data-bucket'));
+      });
+    }
+    showBucket('spe');
+
+    // Helpers without optional chaining
+    function q(sel){ return document.querySelector(sel); }
+    function num(sel){
+      var el = q(sel);
+      if (!el) return null;
+      var v = (el.value || '').trim();
+      return v === '' ? null : Number(v);
+    }
+    function val(sel){
+      var el = q(sel);
+      return el ? (el.value || '').trim() : '';
+    }
+
+    function collectEpPayload() {
+      var ids = { cycleNo: '01', year: '2025', programNo: 'TM202501' };
+
+      var spe = {
+        totalProtein: num('#ep_totalProtein'),
+        agRatio:      num('#ep_agRatio'),
+        fractions: {
+          albumin: num('#ep_albumin'),
+          a1:      num('#ep_a1'),
+          a2:      num('#ep_a2'),
+          b:       num('#ep_b'),
+          g:       num('#ep_g')
+        }
+      };
+
+      var igq = {
+        igg:  num('#igq_igg'),
+        iga:  num('#igq_iga'),
+        igm:  num('#igq_igm'),
+        unit: val('#igq_unit') || 'mg/dL'
+      };
+
+      var flc = {
+        kappa: num('#flc_kappa'),
+        lambda: num('#flc_lambda'),
+        ratio: num('#flc_ratio'),
+        unit: val('#flc_unit') || 'mg/L'
+      };
+
+      var ife = {
+        result:  val('#ife_result'),
+        isotype: val('#ife_isotype'),
+        light:   val('#ife_light'),
+        comment: val('#ife_comment')
+      };
+
+      return { module: 'EP', identifiers: ids, spe: spe, igq: igq, flc: flc, ife: ife };
+    }
+
+    var epSave  = document.getElementById('epSave');
+    var epClear = document.getElementById('epClear');
+
+    if (epSave) epSave.addEventListener('click', function(){
+      var payload = collectEpPayload();
+      console.log('EP payload →', payload);
+      alert('EP data captured (see console).');
+    });
+
+    if (epClear) epClear.addEventListener('click', function(){
+      var inputs = document.querySelectorAll(
+        '#epPanel input[type="number"], #epPanel input[type="text"], #epPanel textarea'
+      );
+      for (var i=0;i<inputs.length;i++) inputs[i].value = '';
+      var file = document.getElementById('ep_attachment'); if (file) file.value = '';
+      var selects = document.querySelectorAll('#epPanel select');
+      for (var j=0;j<selects.length;j++) selects[j].value = '';
+      showBucket('spe');
+    });
+  });
+
+  // ---------------- TM submit (safe preview handling) ----------------
+  var tmFormEl = document.getElementById('tmForm');
+  if (tmFormEl) {
+    tmFormEl.addEventListener('submit', function(e){
+      e.preventDefault();
+      var payload = collectTMPayload();
+      console.log('TM payload →', payload);
+      var box = document.getElementById('previewBox');
+      if (box) {
+        box.textContent = JSON.stringify(payload, null, 2);
+        box.classList.remove('d-none');
+      }
+      alert('Collected values (see console).');
+    });
+  }
+</script>
+
+
+<style>
+  .cell-readonly {
+    background-color: #f8f9fa;
+    color: #333;
+  }
+  .form-control-plaintext {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+  }
+
+
+  .ep-machine{
+    background:#f8f9fa;
+    border:1px solid #e9ecef;
+    padding:.5rem .75rem;
+    border-radius:.375rem;
+    font-size:.95rem;
+  }
+  .ep-machine .label{
+    color:#6c757d;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    font-weight:600;
+    margin-right:.25rem;
+  }
+  </style>
+
+
+
+</body>
+</html>

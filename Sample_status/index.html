@@ -485,6 +485,54 @@
     font-weight:600;
     margin-right:.25rem;
   }
+
+  #epBuckets {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  #epBuckets .nav-link {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    color: #495057;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  #epBuckets .nav-link .bucket-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background-color: #e9ecef;
+    color: #495057;
+    border-radius: 0.25rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  #epBuckets .nav-link.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0,123,255,0.25);
+  }
+
+  #epBuckets .nav-link.active .bucket-badge {
+    background-color: #0056b3;
+    color: #fff;
+  }
+
+  #epBuckets .nav-link:hover:not(.active) {
+    background-color: #e9f2ff;
+    border-color: #bcd0ff;
+    color: #004085;
+  }
+
   </style>
 
 
